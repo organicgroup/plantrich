@@ -298,5 +298,12 @@ fixtures =[{
 
 
 
+doc_events = {
+    "Digital Business Card": {
+        "after_insert": "plantrich.api.digital_business_card.generate_qr_code"
+    }
+}
+
+
 
 
