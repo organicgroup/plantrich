@@ -381,6 +381,8 @@ import json
 import json
 from io import BytesIO
 
+import hashlib
+from urllib.parse import urlencode
 import frappe
 import qrcode
 from frappe.utils.file_manager import save_file
@@ -456,53 +458,99 @@ def get_card_response(doc):
     return result
 
 
-def generate_qr_code(doc, method=None                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               ):
-    """
-    Generate a QR code PNG and attach it to the Digital Business Card.
-    Runs automatically after document creation.
-    """
+def generate_qr_code(doc, method=None):
+   """Generate a QR image containing the public business card URL."""
 
-    # Avoid generating duplicate QR images.
-    if doc.qr_code:
-        return doc.qr_code
 
-    qr_content = doc.name
+   query = urlencode({"name": doc.name})
 
-    qr = qrcode.QRCode(
-        version=None,
-        error_correction=qrcode.constants.ERROR_CORRECT_H,
-        box_size=10,
-        border=4,
-    )
 
-    qr.add_data(qr_content)
-    qr.make(fit=True)
+   card_url = (
+       "https://faircodelab.frappe.cloud/business-card/"
+       f"?{query}"
+   )
 
-    image = qr.make_image(
-        fill_color="black",
-        back_color="white",
-    )
 
-    image_buffer = BytesIO()
-    image.save(image_buffer, format="PNG")
+   # Use the URL to identify the current QR image.
+   # Existing document-name-only QR images will be replaced on save.
+   url_hash = hashlib.sha256(
+       card_url.encode("utf-8")
+   ).hexdigest()[:16]
 
-    image_content = image_buffer.getvalue()
 
-    file_doc = save_file(
-        fname=f"Business-Card-QR-{doc.name}.png",
-        content=image_content,
-        dt="Digital Business Card",
-        dn=doc.name,
-        is_private=0,
-    )
+   filename = f"Business-Card-QR-{doc.name}-{url_hash}.png"
 
-    doc.db_set(
-        "qr_code",
-        file_doc.file_url,
-        update_modified=False,
-    )
 
-    return file_doc.file_url
+   existing_file = frappe.db.get_value(
+       "File",
+       {
+           "attached_to_doctype": doc.doctype,
+           "attached_to_name": doc.name,
+           "file_name": filename,
+           "is_private": 0,
+       },
+       "file_url",
+   )
+
+
+   if existing_file:
+       if doc.qr_code != existing_file:
+           doc.db_set(
+               "qr_code",
+               existing_file,
+               update_modified=False,
+           )
+
+
+       return existing_file
+
+
+   qr = qrcode.QRCode(
+       version=None,
+       error_correction=qrcode.constants.ERROR_CORRECT_H,
+       box_size=10,
+       border=4,
+   )
+
+
+   qr.add_data(card_url)
+   qr.make(fit=True)
+
+
+   image = qr.make_image(
+       fill_color="black",
+       back_color="white",
+   )
+
+
+   image_buffer = BytesIO()
+   image.save(image_buffer, format="PNG")
+
+
+   file_doc = save_file(
+       fname=filename,
+       content=image_buffer.getvalue(),
+       dt=doc.doctype,
+       dn=doc.name,
+       is_private=0,
+   )
+
+
+   doc.db_set(
+       "qr_code",
+       file_doc.file_url,
+       update_modified=False,
+   )
+
+
+   return file_doc.file_url
+
+
+
+
+def set_card_published(doc, method=None):
+   doc.published = 1
+
 
 
 

@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004d40">
+  <meta name="description" content="Digital business card">
+  <meta name="robots" content="noindex,nofollow">
+
+  <title>Digital Business Card</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --forest: #004d40;
+      --ink: #004d40;
+      --muted: #79817b;
+      --cream: #fbfaf5;
+      --gold: #bd9d60;
+      --line: #e3e8dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: 32px 24px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      font-family: "Open Sans", Arial, sans-serif;
+      background-color: #eeeee6;
+      background-image:
+        radial-gradient(
+          ellipse at 0 0,
+          #e1e7db 0,
+          transparent 55%
+        ),
+        radial-gradient(
+          ellipse at 100% 100%,
+          #e5e7dc 0,
+          transparent 55%
+        );
+    }
+
+    main {
+      width: min(100%, 900px);
+    }
+
+    .overline {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 23px;
+      color: #6e776e;
+      font-size: 10px;
+      letter-spacing: 2.6px;
+    }
+
+    .overline > span {
+      width: 25px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 294px minmax(0, 1fr);
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid #dbe0d5;
+      border-radius: 19px;
+      background: var(--cream);
+      box-shadow: 0 26px 65px -32px #203b3040;
+    }
+
+    .brand-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 610px;
+      padding: 39px 32px;
+      overflow: hidden;
+      color: var(--cream);
+      background: var(--forest);
+    }
+
+    .brand {
+      position: relative;
+      z-index: 1;
+      color: var(--cream);
+      font-family: Georgia, serif;
+      font-size: 39px;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-dot {
+      color: #d2b97d;
+    }
+
+    .botanical {
+      position: absolute;
+      inset: 60px -45px -10px 0;
+      width: 340px;
+      height: 100%;
+      stroke: #c4d2b4;
+      stroke-width: .7;
+      opacity: .21;
+      pointer-events: none;
+    }
+
+    .identity-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 114px;
+      height: 114px;
+      margin: auto 0 36px;
+      overflow: hidden;
+      border: 1px solid #c4b98a65;
+      border-radius: 50%;
+      background: #153f3680;
+      font-family: Georgia, serif;
+      font-size: 66px;
+      font-style: italic;
+    }
+
+    .identity-mark .initial-letter {
+      position: static;
+      width: auto;
+      height: auto;
+      border: 0;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .identity-mark > span:last-child {
+      position: absolute;
+      right: 7px;
+      bottom: 6px;
+      z-index: 2;
+      width: 9px;
+      height: 9px;
+      box-sizing: content-box;
+      border: 4px solid var(--forest);
+      border-radius: 50%;
+      background: #d2b97d;
+    }
+
+    .identity-photo {
+      position: absolute;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .identity-mark.has-photo .identity-photo {
+      display: block;
+    }
+
+    .identity-mark.has-photo .initial-letter {
+      display: none;
+    }
+
+    .brand-caption {
+      position: relative;
+    }
+
+    .gold-line {
+      display: block;
+      width: 34px;
+      height: 2px;
+      margin-bottom: 15px;
+      background: #baa56b;
+    }
+
+    .brand-caption p {
+      margin: 0;
+      color: #dce5d8;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .vertical-label {
+      position: absolute;
+      right: 23px;
+      bottom: 37px;
+      color: #c7d4c29c;
+      font-size: 8px;
+      letter-spacing: 2px;
+      writing-mode: vertical-rl;
+    }
+
+    .details-panel {
+      min-width: 0;
+      padding: 44px 42px 27px;
+    }
+
+    .profile-label {
+      margin-bottom: 8px;
+      color: #8c927f;
+      font-size: 9px;
+      letter-spacing: 2.2px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 56px;
+      font-weight: 600;
+      line-height: 1.17;
+      letter-spacing: -2.8px;
+      overflow-wrap: anywhere;
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .role {
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .company {
+      margin: 0;
+      color: #7e857c;
+      font-size: 12px;
+    }
+
+    .contact-list {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      transition: background .2s;
+    }
+
+    .contact-row:hover {
+      background: #f1f2e9;
+    }
+
+    .contact-row > span:nth-child(2) {
+      min-width: 0;
+    }
+
+    .icon {
+      display: grid;
+      flex-shrink: 0;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #eff1e7;
+    }
+
+    .icon svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: var(--forest);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .contact-row small {
+      display: block;
+      margin-bottom: 5px;
+      color: #8d9485;
+      font-size: 8px;
+      letter-spacing: 1.6px;
+    }
+
+    .contact-row strong {
+      font-size: 13px;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      margin-left: auto;
+      color: #9b9e8f;
+      font-size: 18px;
+    }
+
+    .arrow svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .actions {
+      display: flex;
+      gap: 11px;
+      margin-top: 27px;
+    }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 13px 18px;
+      border: 1px solid var(--forest);
+      border-radius: 7px;
+      font: 600 12px "Open Sans", Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:active {
+      transform: scale(.98);
+    }
+
+    .button svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .primary {
+      flex: 1;
+      color: var(--cream);
+      background: var(--forest);
+    }
+
+    .primary:hover {
+      background: #24594b;
+    }
+
+    .secondary {
+      min-width: 115px;
+      border-color: #d6ddce;
+      color: var(--forest);
+      background: transparent;
+    }
+
+    .secondary:hover {
+      background: #ebeee2;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 26px;
+    }
+
+    .qr-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .qr-trigger img {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      object-fit: contain;
+    }
+
+    .qr-trigger span {
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .qr-trigger small {
+      display: block;
+      color: #8f9485;
+      font-size: 8px;
+    }
+
+    .download-card {
+      padding-bottom: 5px;
+      border-bottom: 1px solid #cdd3c4;
+      color: #6d7869;
+      font-size: 9px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #download-card-button {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .download-card-container {
+      margin-top: 12px;
+      text-align: right;
+    }
+
+    /* Social media icons */
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-links:empty {
+      display: none;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid #d6ddce;
+      border-radius: 50%;
+      color: var(--forest);
+      background: #eff1e7;
+      font-size: 0;
+      text-decoration: none;
+      transition:
+        background .2s,
+        color .2s,
+        transform .2s;
+    }
+
+    .social-links a::before {
+      content: "";
+      display: block;
+      width: 19px;
+      height: 19px;
+      background: currentColor;
+      -webkit-mask: var(--social-icon) center / contain no-repeat;
+      mask: var(--social-icon) center / contain no-repeat;
+    }
+
+    .social-links a:hover {
+      color: var(--cream);
+      background: var(--forest);
+      transform: translateY(-2px);
+    }
+
+    /* LinkedIn */
+
+    .social-links a[href*="linkedin.com"] {
+      --social-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h4v12H3Zm6 0h4v1.6c.7-1.2 1.9-1.9 3.5-1.9 3.3 0 4.5 2.1 4.5 5.4V21h-4v-6.2c0-1.6-.3-2.8-1.9-2.8-1.7 0-2.1 1.3-2.1 2.8V21H9Z'/%3E%3C/svg%3E");
+    }
+
+    /* Instagram */
+
+    .social-links a[href*="instagram.com"] {
+      --social-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='black' stroke='none'/%3E%3C/svg%3E");
+    }
+
+    /* Facebook */
+
+    .social-links a[href*="facebook.com"] {
+      --social-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14 22v-9h3l.5-4H14V6.5c0-1.1.3-1.5 1.7-1.5H18V1.4C17.3 1.2 16.2 1 15 1c-3 0-5 1.8-5 5v3H7v4h3v9Z'/%3E%3C/svg%3E");
+    }
+
+    /* X / Twitter */
+
+    .social-links a[href*="twitter.com"],
+    .social-links a[href*="x.com"] {
+      --social-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.9-9L.8 2h6.5l4.5 6.8L18.9 2ZM17.9 20h1.7L6.3 4H4.5Z'/%3E%3C/svg%3E");
+    }
+
+    .page-note {
+      margin: 24px 0 0;
+      color: #92998d;
+      font-size: 10px;
+      letter-spacing: .2px;
+      text-align: center;
+    }
+
+    dialog {
+      position: fixed;
+      width: min(92vw, 400px);
+      padding: 36px;
+      border: 1px solid #dce1d2;
+      border-radius: 18px;
+      color: var(--forest);
+      background: var(--cream);
+      text-align: center;
+      box-shadow: 0 15px 80px #0003;
+    }
+
+    dialog::backdrop {
+      background: #0b261dcc;
+      backdrop-filter: blur(5px);
+    }
+
+    .dialog-brand {
+      font: 26px Georgia, serif;
+      letter-spacing: -1px;
+    }
+
+    .dialog-brand span {
+      color: var(--gold);
+    }
+
+    dialog h2 {
+      margin: 27px 0 9px;
+      font: 34px Georgia, serif;
+    }
+
+    dialog p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .large-qr {
+      display: block;
+      width: min(100%, 260px);
+      height: auto;
+      margin: 19px auto;
+      object-fit: contain;
+    }
+
+    .close {
+      position: absolute;
+      top: 11px;
+      right: 13px;
+      width: 35px;
+      height: 35px;
+      border: 0;
+      color: #778274;
+      background: transparent;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      z-index: 10;
+      padding: 12px 18px;
+      border-radius: 7px;
+      color: white;
+      background: var(--forest);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 20px);
+      transition: opacity .2s, transform .2s;
+    }
+
+    #toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    #card-error {
+      display: none;
+      margin: 16px 0;
+      padding: 14px;
+      border: 1px solid #efc5bd;
+      border-radius: 8px;
+      color: #9b2c2c;
+      background: #fff0ed;
+      font-size: 13px;
+    }
+
+    #card-loading {
+      padding: 35px 10px;
+      color: #68766b;
+      text-align: center;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        display: block;
+        padding: 22px 17px 24px;
+      }
+
+      main {
+        max-width: 440px;
+        margin: auto;
+      }
+
+      .overline {
+        margin: 0 0 14px 4px;
+        font-size: 8px;
+        letter-spacing: 2px;
+      }
+
+      .card {
+        display: block;
+        border-radius: 16px;
+      }
+
+      .brand-panel {
+        height: 165px;
+        min-height: 165px;
+        padding: 25px;
+      }
+
+      .brand {
+        max-width: calc(100% - 85px);
+        font-size: 33px;
+      }
+
+      .botanical {
+        inset: -85px -30px auto auto;
+        width: 350px;
+        height: 440px;
+        opacity: .25;
+        transform: rotate(-20deg);
+      }
+
+      .identity-mark {
+        position: absolute;
+        right: 26px;
+        bottom: 22px;
+        width: 74px;
+        height: 74px;
+        margin: 0;
+        font-size: 42px;
+      }
+
+      .identity-mark > span:last-child {
+        right: 3px;
+        bottom: 3px;
+        width: 5px;
+        height: 5px;
+        border-width: 3px;
+      }
+
+      .brand-caption {
+        max-width: calc(100% - 85px);
+        margin-top: auto;
+      }
+
+      .brand-caption .gold-line {
+        width: 22px;
+        height: 1px;
+        margin-bottom: 8px;
+      }
+
+      .brand-caption p {
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      .vertical-label {
+        display: none;
+      }
+
+      .details-panel {
+        padding: 28px 26px 24px;
+      }
+
+      .profile-label {
+        font-size: 8px;
+      }
+
+      h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+      }
+
+      .role {
+        font-size: 15px;
+      }
+
+      .company {
+        font-size: 11px;
+      }
+
+      .contact-list {
+        margin-top: 25px;
+      }
+
+      .contact-row {
+        gap: 13px;
+        padding: 14px 0;
+      }
+
+      .contact-row strong {
+        font-size: 12px;
+      }
+
+      .actions {
+        gap: 9px;
+        margin-top: 23px;
+      }
+
+      .button {
+        padding: 12px 13px;
+        font-size: 11px;
+      }
+
+      .secondary {
+        min-width: 94px;
+      }
+
+      .card-footer {
+        gap: 9px;
+        padding-top: 23px;
+      }
+
+      .qr-trigger span {
+        font-size: 8px;
+      }
+
+      .qr-trigger small {
+        font-size: 7px;
+      }
+
+      .qr-trigger img {
+        width: 43px;
+        height: 43px;
+      }
+
+      .download-card {
+        font-size: 8px;
+      }
+
+      .social-links {
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .page-note {
+        margin-top: 18px;
+        font-size: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main id="business-card-app">
+    <div class="overline">
+      <span></span>
+      LET’S STAY CONNECTED
+    </div>
+
+    <div id="card-loading">Loading business card...</div>
+    <div id="card-error" role="alert"></div>
+
+    <article
+      class="card"
+      id="business-card"
+      aria-label="Digital business card"
+      hidden
+    >
+      <aside class="brand-panel">
+        <a
+          class="brand"
+          id="brand-company"
+          href="#"
+          aria-label="Company website"
+          rel="noopener noreferrer"
+        >
+          Company<span class="brand-dot">.</span>
+        </a>
+
+        <svg
+          class="botanical"
+          aria-hidden="true"
+          fill="none"
+          viewBox="0 0 320 560"
+        >
+          <path d="
+            M318 575C223 424 238 245 130 51
+            M258 430C172 419 139 348 137 293
+            C206 298 253 340 258 430Z
+            M230 302C271 239 282 195 271 147
+            C212 170 196 235 230 302Z
+            M181 173C117 159 82 116 75 65
+            C129 70 167 108 181 173Z
+            M270 492C311 444 324 407 319 365
+            C272 385 252 432 270 492Z
+          "></path>
+        </svg>
+
+        <div
+          class="identity-mark"
+          id="identity-mark"
+          aria-label="Profile photo or initial"
+        >
+          <span class="initial-letter" id="initial-letter">A</span>
+
+          <img
+            class="identity-photo"
+            id="profile-photo"
+            alt="Profile photo"
+          >
+
+          <span aria-hidden="true"></span>
+        </div>
+
+        <div class="brand-caption">
+          <span class="gold-line"></span>
+          <p id="brand-caption-company">Company</p>
+        </div>
+
+        <span class="vertical-label">DIGITAL BUSINESS CARD</span>
+      </aside>
+
+      <div class="details-panel">
+        <div class="profile-label">HELLO, I’M</div>
+
+        <h1 id="person-name">Name<span>.</span></h1>
+        <p class="role" id="person-designation"></p>
+        <p class="company" id="person-company"></p>
+
+        <div class="contact-list" id="contact-list">
+          <a class="contact-row" id="phone-row" hidden>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="
+                  m8 3 3 5-3 2
+                  c1.4 3 3 4.6 6 6
+                  l2-3 5 3
+                  c-1 4-3 5-6 4
+                  C9 18 6 15 4 9
+                  3 6 4 4 8 3Z
+                "></path>
+              </svg>
+            </span>
+
+            <span>
+              <small>PHONE</small>
+              <strong id="phone-value"></strong>
+            </span>
+
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="contact-row" id="email-row" hidden>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect
+                  x="3"
+                  y="5"
+                  width="18"
+                  height="14"
+                  rx="2"
+                ></rect>
+                <path d="m4 7 8 6 8-6"></path>
+              </svg>
+            </span>
+
+            <span>
+              <small>EMAIL</small>
+              <strong id="email-value"></strong>
+            </span>
+
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="contact-row" id="website-row" hidden>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+                <path d="M3 12h18"></path>
+              </svg>
+            </span>
+
+            <span>
+              <small>WEBSITE</small>
+              <strong id="website-value"></strong>
+            </span>
+
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="contact-row" id="office-phone-row" hidden>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="
+                  m8 3 3 5-3 2
+                  c1.4 3 3 4.6 6 6
+                  l2-3 5 3
+                  c-1 4-3 5-6 4
+                  C9 18 6 15 4 9
+                  3 6 4 4 8 3Z
+                "></path>
+              </svg>
+            </span>
+
+            <span>
+              <small>OFFICE PHONE</small>
+              <strong id="office-phone-value"></strong>
+            </span>
+
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="contact-row" id="address-row" hidden>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="
+                  M20 10c0 5-8 12-8 12
+                  S4 15 4 10a8 8 0 1 1 16 0Z
+                "></path>
+                <circle cx="12" cy="10" r="2.5"></circle>
+              </svg>
+            </span>
+
+            <span>
+              <small>OFFICE ADDRESS</small>
+              <strong id="address-value"></strong>
+            </span>
+
+            <span
+              class="arrow"
+              id="address-arrow"
+              aria-hidden="true"
+            >↗</span>
+          </a>
+
+          <a class="contact-row" id="whatsapp-row" hidden>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="
+                  M20 11.5a8.5 8.5 0 0 1-12.6 7.4
+                  L3 20l1.2-4.2
+                  A8.5 8.5 0 1 1 20 11.5Z
+                "></path>
+                <path d="M8 8.5c.5 2.5 2 4 4.5 5"></path>
+              </svg>
+            </span>
+
+            <span>
+              <small>WHATSAPP</small>
+              <strong id="whatsapp-value"></strong>
+            </span>
+
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="actions">
+          <a class="button primary" id="save-contact" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="
+                M12 3v12
+                m-5-5 5 5 5-5
+                M4 16v5h16v-5
+              "></path>
+            </svg>
+            Save Contact
+          </a>
+
+          <button
+            class="button secondary"
+            id="share-button"
+            type="button"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <path d="m9 10 6-3M9 14l6 3"></path>
+            </svg>
+            Share
+          </button>
+        </div>
+
+        <div class="card-footer">
+          <button
+            class="qr-trigger"
+            id="qr-button"
+            type="button"
+            aria-haspopup="dialog"
+          >
+            <img
+              id="qr-thumbnail"
+              width="56"
+              height="56"
+              alt="Business card QR code"
+            >
+
+            <span>
+              One scan. A new connection.
+              <small>View &amp; download QR code</small>
+            </span>
+          </button>
+
+          <a
+            class="download-card"
+            id="download-qr"
+            href="#"
+            download
+          >
+            Download QR ↓
+          </a>
+        </div>
+
+        <!-- index.js fills this container with social links. -->
+        <div
+          class="social-links"
+          id="social-links"
+          role="group"
+          aria-label="Social media profiles"
+        ></div>
+
+        <div class="download-card-container">
+          <button
+            class="download-card"
+            id="download-card-button"
+            type="button"
+          >
+            Download card ↓
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <p class="page-note" id="page-note">
+      A connection worth keeping.
+    </p>
+  </main>
+
+  <dialog id="qr-dialog" aria-labelledby="qr-title">
+    <button
+      class="close"
+      id="close-dialog"
+      type="button"
+      aria-label="Close QR code"
+    >
+      ×
+    </button>
+
+    <div class="dialog-brand" id="dialog-brand">
+      Company<span>.</span>
+    </div>
+
+    <h2 id="qr-title">Let’s connect.</h2>
+
+    <p id="qr-description">
+      Scan to open this digital business card.
+    </p>
+
+    <img
+      class="large-qr"
+      id="qr-large"
+      width="280"
+      height="280"
+      alt="Business card QR code"
+    >
+
+    <a
+      class="button primary"
+      id="download-qr-dialog"
+      href="#"
+      download
+    >
+      Download QR code ↓
+    </a>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+    defer
+  ></script>
+
+  <script src="index.js" defer></script>
+</body>
+</html>
