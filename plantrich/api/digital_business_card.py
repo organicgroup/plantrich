@@ -385,6 +385,9 @@ import hashlib
 from urllib.parse import urlencode
 import frappe
 import qrcode
+import base64
+import re
+import uuid
 from frappe.utils.file_manager import save_file
 
 
@@ -705,4 +708,93 @@ def get_card_by_qr():
         "exists": True,
         "message": "Business card retrieved successfully.",
         "card": get_card_response(doc),
+    }
+
+
+@frappe.whitelist(allow_guest=True)
+def upload_card_image():
+    """
+    Upload a profile image for a digital business card.
+    Identifies the card using device_id.
+    """
+
+    device_id = (
+        frappe.form_dict.get("device_id")
+    )
+
+    if not device_id:
+        payload = frappe.request.get_json(silent=True) or {}
+        device_id = payload.get("device_id")
+
+    if not device_id:
+        frappe.throw("Device ID is required.")
+
+    device_id = str(device_id).strip()
+
+    if len(device_id) > 140:
+        frappe.throw("Device ID cannot exceed 140 characters.")
+
+    # Find business card
+    doc = find_card_by_device(device_id)
+
+    if not doc:
+        frappe.throw("No business card found for this device.")
+
+    # Get uploaded file
+    if "file" not in frappe.request.files:
+        frappe.throw("Please upload an image.")
+
+    uploaded_file = frappe.request.files["file"]
+
+    # Validate extension
+    allowed_extensions = ["jpg", "jpeg", "png", "webp"]
+
+    extension = uploaded_file.filename.rsplit(".", 1)[-1].lower()
+
+    if extension not in allowed_extensions:
+        frappe.throw("Only JPG, JPEG, PNG and WEBP images are allowed.")
+
+    # Validate MIME type
+    allowed_mime_types = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+    ]
+
+    if uploaded_file.mimetype not in allowed_mime_types:
+        frappe.throw("Invalid image type.")
+
+    # Validate file size (5 MB)
+    file_content = uploaded_file.read()
+
+    if len(file_content) > 5 * 1024 * 1024:
+        frappe.throw("Image size cannot exceed 5 MB.")
+
+    if not file_content:
+        frappe.throw("Uploaded image is empty.")
+
+    # Generate unique filename
+    filename = f"Business-Card-{doc.name}-{uuid.uuid4().hex[:8]}.{extension}"
+
+    # Save image as public file
+    file_doc = save_file(
+        fname=filename,
+        content=file_content,
+        dt=doc.doctype,
+        dn=doc.name,
+        is_private=0,
+    )
+
+    # Update profile photo
+    doc.db_set(
+        "profile_photo",
+        file_doc.file_url,
+        update_modified=True,
+    )
+
+    return {
+        "success": True,
+        "message": "Profile image uploaded successfully.",
+        "image_url": file_doc.file_url,
+        "card_id": doc.name,
     }
