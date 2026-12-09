@@ -10,16 +10,20 @@
   "full_name",
   "designation",
   "department",
+  "professional_role",
+  "professional_profile",
   "column_break_qnxr",
   "profile_photo",
   "company",
+  "years_of_experience",
+  "skills_and_expertise",
   "contact_information_section",
   "email",
   "mobile_number",
   "alternatenumber",
   "office_phone",
+  "whatsapp",
   "column_break_cind",
-  "website",
   "office_address",
   "google_map_link",
   "social_media_section",
@@ -28,12 +32,39 @@
   "facebook",
   "column_break_dlhh",
   "twitter",
-  "whatsapp",
+  "website",
+  "farm__estate_information_section",
+  "farm_name",
+  "farm_area_ha",
+  "main_crops",
+  "farm_profile",
+  "latitude",
+  "longitude",
+  "column_break_rlfh",
+  "farm_story",
+  "farm_specialities",
+  "certifications_section",
+  "certifications",
+  "processing_facility_information_section",
+  "is_processor",
+  "factory_name",
+  "factory_latitude",
+  "factory_longitude",
+  "column_break_luvi",
+  "factory_profile_and_processing_capabilities",
+  "processing_capacity",
+  "product_available_to_buyers_section",
+  "product_offerings",
+  "achievements_section",
+  "professional_achievements",
+  "column_break_kzlk",
+  "business_achievements",
   "digital_card_settings_section",
   "qr_code",
   "published",
   "column_break_zrwh",
-  "device_id"
+  "device_id",
+  "user"
  ],
  "fields": [
   {
@@ -172,11 +203,168 @@
    "fieldname": "published",
    "fieldtype": "Check",
    "label": "Published"
+  },
+  {
+   "fieldname": "professional_role",
+   "fieldtype": "Select",
+   "label": "Professional Role",
+   "options": "\nPlanter/Grower\nProcessor\nProducer Organisation Representative\nTrader/Exporter\nAgronomist\nQuality Professional\nConsultant\nOther"
+  },
+  {
+   "fieldname": "professional_profile",
+   "fieldtype": "Small Text",
+   "label": "Professional Profile"
+  },
+  {
+   "fieldname": "years_of_experience",
+   "fieldtype": "Int",
+   "label": "Years of Experience"
+  },
+  {
+   "fieldname": "skills_and_expertise",
+   "fieldtype": "Small Text",
+   "label": "Skills and Expertise"
+  },
+  {
+   "fieldname": "farm__estate_information_section",
+   "fieldtype": "Section Break",
+   "label": "Farm / Estate Information"
+  },
+  {
+   "fieldname": "farm_name",
+   "fieldtype": "Data",
+   "label": "Farm or Estate Name"
+  },
+  {
+   "fieldname": "farm_area_ha",
+   "fieldtype": "Float",
+   "label": "Farm Area (ha)"
+  },
+  {
+   "fieldname": "main_crops",
+   "fieldtype": "Small Text",
+   "label": "Main Crops Grown"
+  },
+  {
+   "fieldname": "farm_profile",
+   "fieldtype": "Small Text",
+   "label": "Farm Profile"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "column_break_rlfh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "farm_story",
+   "fieldtype": "Text",
+   "label": "Farm Story"
+  },
+  {
+   "fieldname": "farm_specialities",
+   "fieldtype": "Small Text",
+   "label": "Farm Specialities"
+  },
+  {
+   "fieldname": "certifications_section",
+   "fieldtype": "Section Break",
+   "label": "Certifications"
+  },
+  {
+   "fieldname": "certifications",
+   "fieldtype": "Table",
+   "label": "Farm and Facility Certifications",
+   "options": "Digital Business Card Certification"
+  },
+  {
+   "fieldname": "processing_facility_information_section",
+   "fieldtype": "Section Break",
+   "label": "Processing Facility Information"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_processor",
+   "fieldtype": "Check",
+   "label": "Operates a Processing Facility"
+  },
+  {
+   "fieldname": "factory_name",
+   "fieldtype": "Data",
+   "label": "Factory or Processing Facility Name"
+  },
+  {
+   "fieldname": "factory_latitude",
+   "fieldtype": "Float",
+   "label": "Factory Location - Latitude"
+  },
+  {
+   "fieldname": "factory_longitude",
+   "fieldtype": "Float",
+   "label": "Factory Location - Longitude"
+  },
+  {
+   "fieldname": "factory_profile_and_processing_capabilities",
+   "fieldtype": "Small Text",
+   "label": "Factory Profile and Processing Capabilities"
+  },
+  {
+   "fieldname": "processing_capacity",
+   "fieldtype": "Data",
+   "label": " Processing Capacity"
+  },
+  {
+   "fieldname": "column_break_luvi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "achievements_section",
+   "fieldtype": "Section Break",
+   "label": "Achievements"
+  },
+  {
+   "fieldname": "professional_achievements",
+   "fieldtype": "Small Text",
+   "label": "Professional Achievements and Awards"
+  },
+  {
+   "fieldname": "column_break_kzlk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "business_achievements",
+   "fieldtype": "Small Text",
+   "label": "Business Achievements"
+  },
+  {
+   "fieldname": "product_available_to_buyers_section",
+   "fieldtype": "Section Break",
+   "label": "Product Available to Buyers"
+  },
+  {
+   "fieldname": "product_offerings",
+   "fieldtype": "Table",
+   "label": "Product Available to Buyers",
+   "options": "Digital Business Card Product"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-20 15:27:13.526581",
+ "modified": "2026-12-09 14:53:22.266220",
  "modified_by": "Administrator",
  "module": "Plantrich",
  "name": "Digital Business Card",

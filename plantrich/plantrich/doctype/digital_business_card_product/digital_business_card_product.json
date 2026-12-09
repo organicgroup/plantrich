@@ -1,0 +1,67 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-09 13:11:54.448764",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "product_name",
+  "product_specification",
+  "processing_method",
+  "product_certification",
+  "available_quantity",
+  "quantity_unit",
+  "availability_period"
+ ],
+ "fields": [
+  {
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "label": "Product Name"
+  },
+  {
+   "fieldname": "product_specification",
+   "fieldtype": "Data",
+   "label": "Variety, Grade or Specification"
+  },
+  {
+   "fieldname": "processing_method",
+   "fieldtype": "Data",
+   "label": "Product Form or Processing Method"
+  },
+  {
+   "fieldname": "product_certification",
+   "fieldtype": "Data",
+   "label": "Applicable Certification"
+  },
+  {
+   "fieldname": "available_quantity",
+   "fieldtype": "Float",
+   "label": "Available Quantity"
+  },
+  {
+   "fieldname": "quantity_unit",
+   "fieldtype": "Select",
+   "label": "Quantity Unit",
+   "options": "\nKG\nMT\nQuintal\nGram\nLitre\nNos."
+  },
+  {
+   "fieldname": "availability_period",
+   "fieldtype": "Data",
+   "label": "Availibility or Harvest Season"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 14:32:07.803114",
+ "modified_by": "Administrator",
+ "module": "Plantrich",
+ "name": "Digital Business Card Product",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

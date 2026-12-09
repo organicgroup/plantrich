@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-08 13:43:14.737873",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "certificate_scheme",
+  "certificate_holder",
+  "certified_operation",
+  "certification_scope",
+  "certification_body",
+  "certification_number",
+  "valid_until"
+ ],
+ "fields": [
+  {
+   "fieldname": "certificate_scheme",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Certificate Scheme"
+  },
+  {
+   "fieldname": "certificate_holder",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Certificate Holder"
+  },
+  {
+   "fieldname": "certified_operation",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Certified Farm, Facility or Producer Group"
+  },
+  {
+   "fieldname": "certification_scope",
+   "fieldtype": "Small Text",
+   "in_preview": 1,
+   "label": "Products and Activities Covered"
+  },
+  {
+   "fieldname": "certification_body",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Certification Body"
+  },
+  {
+   "fieldname": "certification_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Certification Number"
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_preview": 1,
+   "label": "Valid Until"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-09 12:51:41.724147",
+ "modified_by": "Administrator",
+ "module": "Plantrich",
+ "name": "Digital Business Card Certification",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
