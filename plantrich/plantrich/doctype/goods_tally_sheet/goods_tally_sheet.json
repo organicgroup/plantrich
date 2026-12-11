@@ -1,0 +1,323 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-12-11 17:02:11.465874",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "general_details",
+  "company",
+  "posting_date",
+  "posting_time",
+  "column_break_1",
+  "supplier",
+  "purchase_order",
+  "contract_reference",
+  "product_details",
+  "item_code",
+  "item_name",
+  "lot_reference",
+  "batch_no",
+  "column_break_2",
+  "warehouse",
+  "stack_location",
+  "bag_type",
+  "transportation_details",
+  "vehicle_number",
+  "vehicle_seal_no",
+  "driver_contact",
+  "driver_name",
+  "tally_items",
+  "weight_summary",
+  "total_gross_weight",
+  "total_bags",
+  "total_pallets",
+  "column_break_4",
+  "packaging_weight",
+  "pallet_weight",
+  "total_tare_weight",
+  "net_weight",
+  "tare_confirmed",
+  "verification_details",
+  "received_by",
+  "checked_by",
+  "checked_on",
+  "column_break_5",
+  "weighing_slip",
+  "driver_signature",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Goods Tally Sheet"
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Naming Series",
+   "options": "\nGSVN-GTS-.YYYY.-.#####\nPGVN-GTS-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "general_details",
+   "fieldtype": "Section Break",
+   "label": "General Details"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date",
+   "reqd": 1
+  },
+  {
+   "default": "Now",
+   "fieldname": "posting_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order"
+  },
+  {
+   "fieldname": "contract_reference",
+   "fieldtype": "Data",
+   "label": "Contract Reference"
+  },
+  {
+   "fieldname": "product_details",
+   "fieldtype": "Section Break",
+   "label": "Product Details"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name"
+  },
+  {
+   "fieldname": "lot_reference",
+   "fieldtype": "Data",
+   "label": "Lot Reference"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch No.",
+   "options": "Batch"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1
+  },
+  {
+   "fieldname": "stack_location",
+   "fieldtype": "Data",
+   "label": "Stack / Bin Location"
+  },
+  {
+   "fieldname": "bag_type",
+   "fieldtype": "Select",
+   "label": "Bag Type",
+   "options": "\nPP Bag\nJute Bag\nJumbo Bag\nPlastic Crate\nLoose / Bulk\nOther"
+  },
+  {
+   "fieldname": "transportation_details",
+   "fieldtype": "Section Break",
+   "label": "Transportation Details"
+  },
+  {
+   "fieldname": "vehicle_number",
+   "fieldtype": "Data",
+   "label": "Vehicle Number"
+  },
+  {
+   "fieldname": "vehicle_seal_no",
+   "fieldtype": "Data",
+   "label": "Vehicle Seal No."
+  },
+  {
+   "fieldname": "driver_contact",
+   "fieldtype": "Data",
+   "label": "Driver Contact"
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name"
+  },
+  {
+   "fieldname": "tally_items",
+   "fieldtype": "Table",
+   "label": "Weighing Entries",
+   "options": "Goods Tally Sheet Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "weight_summary",
+   "fieldtype": "Section Break",
+   "label": "Weight Summary"
+  },
+  {
+   "fieldname": "total_gross_weight",
+   "fieldtype": "Float",
+   "label": "Total Gross Weight (kg)"
+  },
+  {
+   "fieldname": "total_bags",
+   "fieldtype": "Int",
+   "label": "Total Bags"
+  },
+  {
+   "fieldname": "total_pallets",
+   "fieldtype": "Int",
+   "label": "Total Pallets"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "packaging_weight",
+   "fieldtype": "Float",
+   "label": "Packaging Tare (kg)"
+  },
+  {
+   "fieldname": "pallet_weight",
+   "fieldtype": "Float",
+   "label": "Pallet Tare (kg)"
+  },
+  {
+   "fieldname": "total_tare_weight",
+   "fieldtype": "Float",
+   "label": "Total Tare (kg)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "net_weight",
+   "fieldtype": "Float",
+   "label": "Net Weight (kg)",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "tare_confirmed",
+   "fieldtype": "Check",
+   "label": "Tare Confirmed"
+  },
+  {
+   "fieldname": "verification_details",
+   "fieldtype": "Section Break",
+   "label": "Verification"
+  },
+  {
+   "fieldname": "received_by",
+   "fieldtype": "Link",
+   "label": "Received By",
+   "options": "User"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Checked By",
+   "options": "User"
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "label": "Checked On"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weighing_slip",
+   "fieldtype": "Attach",
+   "label": "Weighing Slip"
+  },
+  {
+   "fieldname": "driver_signature",
+   "fieldtype": "Signature",
+   "label": "Driver Signature"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-11 17:04:28.670439",
+ "modified_by": "Administrator",
+ "module": "Plantrich",
+ "name": "Goods Tally Sheet",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

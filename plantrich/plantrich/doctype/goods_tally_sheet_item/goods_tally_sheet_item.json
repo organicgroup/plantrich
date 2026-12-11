@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-12-11 15:06:30.207554",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "gross_weight",
+  "bag_count",
+  "pallet_count",
+  "bag_seal_no",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "gross_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Gross Weight (kg)",
+   "non_negative": 1,
+   "precision": "4",
+   "reqd": 1
+  },
+  {
+   "fieldname": "bag_count",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No. of Bags",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "pallet_count",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "No. of Pallets",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "bag_seal_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Bag Seal No."
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 16:32:21.070722",
+ "modified_by": "Administrator",
+ "module": "Plantrich",
+ "name": "Goods Tally Sheet Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
