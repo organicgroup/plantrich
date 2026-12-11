@@ -59,6 +59,8 @@
   "professional_achievements",
   "column_break_kzlk",
   "business_achievements",
+  "attachments_section",
+  "attachments",
   "digital_card_settings_section",
   "qr_code",
   "published",
@@ -360,11 +362,22 @@
    "fieldtype": "Link",
    "label": "User",
    "options": "User"
+  },
+  {
+   "fieldname": "attachments_section",
+   "fieldtype": "Section Break",
+   "label": "Attachments"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Attachments",
+   "options": "Digital Business Card Attachment"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-09 14:53:22.266220",
+ "modified": "2026-12-10 15:50:44.075701",
  "modified_by": "Administrator",
  "module": "Plantrich",
  "name": "Digital Business Card",

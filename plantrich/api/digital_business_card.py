@@ -434,6 +434,7 @@
 
 
 
+
 import json
 from io import BytesIO
 
@@ -447,8 +448,9 @@ from frappe.utils.file_manager import save_file
 DOCTYPE = "Digital Business Card"
 
 
-# All actual data fields from your DocType.
+# All actual data fields from the Digital Business Card DocType.
 # Child tables are included as well.
+
 CARD_FIELDS = [
     # Personal Information
     "full_name",
@@ -501,6 +503,9 @@ CARD_FIELDS = [
     # Products - Child Table
     "product_offerings",
 
+    # Attachments - Child Table
+    "attachments",
+
     # Achievements
     "professional_achievements",
     "business_achievements",
@@ -510,15 +515,22 @@ CARD_FIELDS = [
     "device_id",
 ]
 
+
 # These fields are managed by the backend.
+# Frontend cannot modify them.
+
 PROTECTED_FIELDS = [
     "user",
     "qr_code",
 ]
 
 
+# ---------------------------------------------------------
+# AUTHENTICATION
+# ---------------------------------------------------------
+
 def get_logged_user():
-    """Get the authenticated user."""
+    """Get the authenticated ERPNext user."""
 
     user = frappe.session.user
 
@@ -530,6 +542,10 @@ def get_logged_user():
 
     return user
 
+
+# ---------------------------------------------------------
+# JSON PARSING
+# ---------------------------------------------------------
 
 def parse_data(data):
     """Convert incoming JSON into a dictionary."""
@@ -546,6 +562,10 @@ def parse_data(data):
     return data
 
 
+# ---------------------------------------------------------
+# CARD OWNERSHIP VALIDATION
+# ---------------------------------------------------------
+
 def get_card_document(card_name):
     """
     Get a card only if it belongs to the logged-in user.
@@ -555,6 +575,9 @@ def get_card_document(card_name):
 
     if not card_name:
         frappe.throw(_("Card name is required."))
+
+    if not frappe.db.exists(DOCTYPE, card_name):
+        frappe.throw(_("Business card not found."))
 
     card = frappe.get_doc(DOCTYPE, card_name)
 
@@ -566,6 +589,10 @@ def get_card_document(card_name):
 
     return card
 
+
+# ---------------------------------------------------------
+# CARD RESPONSE
+# ---------------------------------------------------------
 
 def get_card_details(card):
     """
@@ -583,6 +610,10 @@ def get_card_details(card):
 
     return result
 
+
+# ---------------------------------------------------------
+# QR CODE GENERATION
+# ---------------------------------------------------------
 
 def generate_qr_code(card):
     """
@@ -623,11 +654,31 @@ def generate_qr_code(card):
     return file_doc.file_url
 
 
+# ---------------------------------------------------------
+# SET CARD FIELDS
+# ---------------------------------------------------------
+
 def set_card_fields(card, data):
     """
     Set permitted fields on the card.
-    Child tables are handled by Frappe through card.set().
+
+    Frappe automatically handles child tables through card.set().
+
+    Supported child tables:
+    - certifications
+    - product_offerings
+    - attachments
     """
+
+    # Reject attempts to modify backend-managed fields.
+    protected = set(PROTECTED_FIELDS).intersection(data.keys())
+
+    if protected:
+        frappe.throw(
+            _("The following fields cannot be modified: {0}").format(
+                ", ".join(sorted(protected))
+            )
+        )
 
     for field in CARD_FIELDS:
         if field in data:
@@ -644,28 +695,32 @@ def create_card(data):
     Create a new business card for the logged-in user.
 
     Supports:
-    - All personal and professional fields
+    - Personal and professional information
+    - Contact and social media information
     - Farm information
     - Processing facility information
     - Certifications child table
     - Product offerings child table
+    - Attachments child table
     """
 
     user = get_logged_user()
+
     data = parse_data(data)
 
     card = frappe.new_doc(DOCTYPE)
 
-    # Always assign the owner from the authenticated session.
-    # Never trust the user value supplied by the frontend.
+    # Assign owner from authenticated session.
+    # Never trust frontend user value.
+
     card.user = user
 
     set_card_fields(card, data)
 
-    # Controlled API access: ownership is assigned server-side.
+    # Insert card.
     card.insert(ignore_permissions=True)
 
-    # Generate and attach the QR code.
+    # Generate QR code.
     qr_code = generate_qr_code(card)
 
     frappe.db.commit()
@@ -703,6 +758,7 @@ def get_my_cards():
 
     for item in card_names:
         card = frappe.get_doc(DOCTYPE, item.name)
+
         cards.append(get_card_details(card))
 
     return {
@@ -759,17 +815,23 @@ def update_card(card_name, data):
     """
     Update a specific card belonging to the logged-in user.
 
-    Supports updating all fields and child tables.
+    Supports updating all parent fields and child tables.
+
+    Child tables:
+    - certifications
+    - product_offerings
+    - attachments
     """
 
     user = get_logged_user()
 
     card = get_card_document(card_name)
+
     data = parse_data(data)
 
     set_card_fields(card, data)
 
-    # Prevent changing the owner through the frontend.
+    # Preserve ownership.
     card.user = user
 
     card.save(ignore_permissions=True)
