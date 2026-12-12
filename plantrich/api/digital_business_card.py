@@ -33,7 +33,7 @@ EDITABLE_FIELDS = [
     "whatsapp",
 ]
 
-CARD_FIELDS =   "alternatenumber",
+CARD_FIELDS =   ["alternatenumber",
     "office_phone",
     "website",
     "office_address",
